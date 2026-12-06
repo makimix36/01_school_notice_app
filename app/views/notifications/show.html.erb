@@ -57,8 +57,16 @@
         <% if @notification.period_type != "unspecified" %>
           <span class="bg-emerald-50 text-emerald-600 text-sm font-bold px-3 py-1.5 rounded-md border border-emerald-100"><%= @notification.period_type_i18n %></span>
         <% end %>
-        <% if @notification.is_submission? %>
-          <span class="bg-blue-50 text-blue-600 text-sm font-bold px-3 py-1.5 rounded-md border border-blue-100">提出あり</span>
+        <% if @notification.necessary? %>
+          <!-- 提出あり（目立つ青色） -->
+          <span class="bg-blue-50 text-blue-600 text-sm font-bold px-3 py-1.5 rounded-md border border-blue-100">
+            <%= @notification.submission_type_i18n %>
+          </span>
+        <% elsif @notification.done? %>
+          <!-- 提出済み（薄いブルー系） -->
+          <span class="bg-blue-50/50 text-blue-300 text-sm font-bold px-3 py-1.5 rounded-md border border-blue-100/50">
+            <%= @notification.submission_type_i18n %>
+          </span>
         <% end %>
         <% if @notification.is_document? %>
           <span class="bg-purple-50 text-purple-600 text-sm font-bold px-3 py-1.5 rounded-md border border-purple-100">書類あり</span>

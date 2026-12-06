@@ -6,6 +6,7 @@ class Notification < ApplicationRecord
   validates :title, length: { maximum: 255 }
   validates :body, length: { maximum: 65535 }
   enum period_type: { unspecified: 0, yearly: 10, monthly: 20 }
+  enum submission_type: { unnecessary: 0, necessary: 10, done: 20 }
 
   before_save :set_default_title
 

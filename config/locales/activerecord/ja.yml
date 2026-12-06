@@ -16,3 +16,7 @@ ja:
           unspecified: 指定なし
           yearly: 年間
           monthly: 月間
+        submission_type:
+          unnecessary: 指定なし
+          necessary: 提出あり
+          done: 提出済み

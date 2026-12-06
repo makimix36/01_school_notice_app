@@ -36,8 +36,14 @@
           <% if notification.period_type != "unspecified" %>
             <span class="bg-emerald-50 text-emerald-600 text-xs font-bold px-2.5 py-1 rounded-md border border-emerald-100"><%= notification.period_type_i18n %></span>
           <% end %>
-          <% if notification.is_submission? %>
-            <span class="bg-blue-50 text-blue-600 text-xs font-bold px-2.5 py-1 rounded-md border border-blue-100">提出あり</span>
+          <% if notification.necessary? %>
+            <span class="bg-blue-50 text-blue-600 text-xs font-bold px-2.5 py-1 rounded-md border border-blue-100">
+              <%= notification.submission_type_i18n %>
+            </span>
+          <% elsif notification.done? %>
+            <span class="bg-blue-50/50 text-blue-300 text-xs font-bold px-2.5 py-1 rounded-md border border-blue-100/50">
+              <%= notification.submission_type_i18n %>
+            </span>
           <% end %>
           <% if notification.is_document? %>
             <span class="bg-purple-50 text-purple-600 text-xs font-bold px-2.5 py-1 rounded-md border border-purple-100">書類あり</span>

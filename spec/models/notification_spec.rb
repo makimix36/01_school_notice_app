@@ -162,24 +162,31 @@ context 'file形式が違う場合' do
     end
   end
 
-  context 'is_submission が true の場合' do
+context 'submission_type が unnecessary の場合' do
     it '有効であること' do
-      notification = build(:notification, is_submission: true)
+      notification = build(:notification, submission_type: :unnecessary)
       expect(notification).to be_valid
     end
   end
 
-  context 'is_submission が false の場合' do
+  context 'submission_type が necessary の場合' do
     it '有効であること' do
-      notification = build(:notification, is_submission: false)
+      notification = build(:notification, submission_type: :necessary)
       expect(notification).to be_valid
     end
   end
 
-  context 'is_submission のデフォルト値' do
-    it 'false であること' do
-      notification = build(:notification)
-      expect(notification.is_submission).to eq(false)
+  context 'submission_type が done の場合' do
+    it '有効であること' do
+      notification = build(:notification, submission_type: :done)
+      expect(notification).to be_valid
+    end
+  end
+
+  context 'submission_type のデフォルト値' do
+    it 'unnecessary であること' do
+      notification = Notification.new
+      expect(notification.submission_type).to eq('unnecessary')
     end
   end
 
