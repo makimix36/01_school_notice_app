@@ -22,7 +22,7 @@ FactoryBot.define do
     deadline { Date.current + 7.days }
     period_type { :unspecified }
     is_important { false }
-    is_submission { false }
+    submission_type { :unnecessary }
     is_document { false }
 
     trait :important do
@@ -30,7 +30,7 @@ FactoryBot.define do
     end
 
     trait :submission do
-      is_submission { true }
+      submission_type { :necessary }
     end
 
     trait :document do

@@ -146,23 +146,20 @@
     </div>
 
     <!-- ▼ 提出フラグ入力欄 ▼ -->
-    <div>
-      <%= f.label :is_submission, "提出フラグ", class: "block text-sm font-bold text-gray-700 mb-2" %>
-      <label class="relative inline-flex items-center cursor-pointer">
-        <%# sr-only で実際のチェックボックスを隠し、peer で状態を監視します %>
-        <%= f.check_box :is_submission, class: "sr-only peer" %>
-        
-        <%# トグルスイッチの背景と丸いボタン（Tailwindで描画） %>
-        <div class="w-11 h-6 bg-gray-300 rounded-full peer 
-                    peer-checked:after:translate-x-full peer-checked:after:border-white 
-                    after:content-[''] after:absolute after:top-[2px] after:left-[2px] 
-                    after:bg-white after:border-gray-300 after:border after:rounded-full 
-                    after:h-5 after:w-5 after:transition-all 
-                    peer-checked:bg-emerald-500">
-        </div>        
-        <%# スイッチの横のテキスト %>
-        <span class="ml-3 text-sm font-medium text-gray-700">提出フラグをONにする</span>
-      </label>
+  <div>
+      <%= f.label :submission_type, "提出フラグ", class: "block text-sm font-bold text-gray-700 mb-2" %>
+      
+      <div class="flex flex-wrap gap-3">
+        <% Notification.submission_types_i18n.each do |key, text| %>
+          <div>
+            <%= f.radio_button :submission_type, key, class: "sr-only peer" %>
+            
+            <%= f.label :submission_type, text, value: key,
+                  class: "block px-6 py-2.5 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 cursor-pointer transition-all duration-200 
+                          peer-checked:bg-emerald-500 peer-checked:text-white peer-checked:border-emerald-500 shadow-sm" %>
+          </div>
+        <% end %>
+      </div>
     </div>
     <!-- ▼ 書類ありフラグ入力欄 ▼ -->
     <div>

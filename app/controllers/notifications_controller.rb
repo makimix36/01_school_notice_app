@@ -61,6 +61,6 @@ def index
   end
 
   def notification_params
-    params.require(:notification).permit(:title, :body, :deadline, :event_date, :period_type, :is_important, :is_submission, :is_document, files: [], file_ids_to_delete: [])
+    params.require(:notification).permit(:title, :body, :deadline, :event_date, :period_type, :is_important, :submission_type, :is_document, files: [], file_ids_to_delete: [])
   end
 end
